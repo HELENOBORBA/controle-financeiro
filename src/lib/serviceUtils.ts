@@ -34,7 +34,7 @@ export function toUserMessage(err: unknown): string {
   }
   const e = toError(err);
   if (e.message.toLowerCase().includes("network")) return "Sem conexão. Tente novamente.";
-  return "Não foi possível concluir a operação. Tente novamente.";
+  return e.message;
 }
 
 /** Executa uma função com retry exponencial. */
@@ -67,3 +67,4 @@ export function parseArray<T>(schema: z.ZodType<T>, input: unknown, fallback: T[
   const parsed = arrSchema.safeParse(input);
   return parsed.success ? parsed.data : fallback;
 }
+
