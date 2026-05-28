@@ -1,4 +1,4 @@
-import { useState } from "react";
+ï»¿import { useState } from "react";
 
 interface Transaction {
   id: number;
@@ -32,7 +32,7 @@ export default function TransactionsPage() {
 
   return (
     <div style={{ padding: 24 }}>
-      <h1>Lançamentos Financeiros</h1>
+      <h1>ERP Financeiro Validado</h1>
 
       <div
         style={{
@@ -43,7 +43,7 @@ export default function TransactionsPage() {
         }}
       >
         <input
-          placeholder="Descrição"
+          placeholder="DescriÃ§Ã£o"
           value={descricao}
           onChange={(e) => setDescricao(e.target.value)}
         />
@@ -73,7 +73,7 @@ export default function TransactionsPage() {
       <table width="100%" border={1} cellPadding={10}>
         <thead>
           <tr>
-            <th>Descrição</th>
+            <th>DescriÃ§Ã£o</th>
             <th>Valor</th>
             <th>Tipo</th>
           </tr>
@@ -92,3 +92,4 @@ export default function TransactionsPage() {
     </div>
   );
 }
+
