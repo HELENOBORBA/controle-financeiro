@@ -1,0 +1,36 @@
+name: governed-ci
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+
+jobs:
+  governed:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
+
+  notify:
+    needs: [governed]
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - name: Notify governed runtime callback
+        env:
+          CALLBACK_URL: __GOVERNED_RUNTIME_CALLBACK__
+          CALLBACK_TOKEN: __GOVERNED_RUNTIME_CALLBACK_TOKEN__
+          STATUS: ${{ needs.governed.result }}
+        run: |
+          node -e "fetch(process.env.CALLBACK_URL,{method:'POST',headers:{'content-type':'application/json','x-callback-token':process.env.CALLBACK_TOKEN},body:JSON.stringify({status:process.env.STATUS,repo:process.env.GITHUB_REPOSITORY,sha:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID})}).catch(()=>process.exit(0))"
