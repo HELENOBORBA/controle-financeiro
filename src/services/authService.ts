@@ -38,6 +38,24 @@ export const authService = {
     });
   },
 
+  /** Envia email de recuperação de senha. */
+  async resetPassword(email: string): Promise<void> {
+    return withRetry(async () => {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/auth`
+      });
+      if (error) throw error;
+    });
+  },
+
+  /** Atualiza senha do usuário após fluxo de recuperação. */
+  async updatePassword(password: string): Promise<void> {
+    return withRetry(async () => {
+      const { error } = await supabase.auth.updateUser({ password });
+      if (error) throw error;
+    });
+  },
+
   /** Login com Google. */
   async signInWithGoogle(): Promise<void> {
     return withRetry(async () => {

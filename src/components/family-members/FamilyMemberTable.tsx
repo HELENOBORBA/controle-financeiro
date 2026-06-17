@@ -7,9 +7,9 @@ export interface FamilyMemberTableProps {
   /** Registros filtrados. */
   items: FamilyMember[];
   /** Editar. */
-  onEdit: (item: FamilyMember) => void;
+  onEdit: (_item: FamilyMember) => void;
   /** Remover. */
-  onDelete: (id: string) => void;
+  onDelete: (_id: string) => void;
 }
 
 /** Tabela de FamilyMember. */

@@ -33,7 +33,11 @@ export function toUserMessage(err: unknown): string {
     if (code === "PGRST116") return "Registro não encontrado.";
   }
   const e = toError(err);
-  if (e.message.toLowerCase().includes("network")) return "Sem conexão. Tente novamente.";
+  const message = e.message.toLowerCase();
+  if (message.includes("network")) return "Sem conexão. Tente novamente.";
+  if (message.includes("invalid login credentials") || message.includes("invalid email or password")) {
+    return "Email ou senha inválidos. Verifique os dados ou crie uma conta.";
+  }
   return e.message;
 }
 
@@ -47,8 +51,7 @@ export async function withRetry<T>(fn: () => Promise<T>, options?: Partial<Retry
   };
 
   let attempt = 0;
-  // eslint-disable-next-line no-constant-condition
-  while (true) {
+  while (attempt <= cfg.maxRetries) {
     try {
       return await fn();
     } catch (err: unknown) {
@@ -59,6 +62,7 @@ export async function withRetry<T>(fn: () => Promise<T>, options?: Partial<Retry
       await new Promise((r) => setTimeout(r, backoff + jitter));
     }
   }
+  throw new Error("Retry loop exited unexpectedly.");
 }
 
 /** Valida runtime arrays retornados por APIs externas. */

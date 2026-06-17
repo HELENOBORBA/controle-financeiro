@@ -7,9 +7,9 @@ export interface FamilyMemberRowProps {
   /** Registro. */
   item: FamilyMember;
   /** Editar. */
-  onEdit: (item: FamilyMember) => void;
+  onEdit: (_item: FamilyMember) => void;
   /** Remover. */
-  onDelete: (id: string) => void;
+  onDelete: (_id: string) => void;
 }
 
 /** Linha memoizada de FamilyMember. */

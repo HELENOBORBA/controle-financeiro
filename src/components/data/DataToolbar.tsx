@@ -14,7 +14,7 @@ export interface DataToolbarProps {
   /** Busca atual. */
   search: string;
   /** Atualiza busca. */
-  onSearchChange: (value: string) => void;
+  onSearchChange: (_value: string) => void;
   /** Classe extra. */
   className?: string;
 }
